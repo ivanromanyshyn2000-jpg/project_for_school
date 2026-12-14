@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="uk" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок 10 клас | Навчання в Інтернеті. Професії майбутнього. Роль ІТ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeSlideUp 0.35s ease-out forwards; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ========================================================================
+       ШАПКА САЙТУ
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+          10
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold truncate">Інформатика • 10 клас</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Навчання в Інтернеті • Професії майбутнього • Роль ІТ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Бейдж поточного учня -->
+        <div id="studentHeaderBadge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 text-xs font-semibold text-blue-700 dark:text-blue-300">
+          <span>👤</span>
+          <span id="headerStudentName"></span>
+          <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px]" id="headerStudentClass"></span>
+        </div>
+
+        <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm transition" title="Змінити тему">
+          🌙
+        </button>
+
+        <button id="openTeacherBtn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>👨‍🏫</span>
+          <span>Кабінет вчителя</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ОСНОВНИЙ КОНТЕЙНЕР
+       ======================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ======================================================================
+         ЕКРАН 0: ВХІД УЧНЯ
+         ====================================================================== -->
+    <section id="loginScreen" class="max-w-xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
+          🚀 Самостійний інтерактивний урок
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3 leading-tight">
+          Навчання в Інтернеті. Професії майбутнього. Роль ІТ
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-6">
+          Привіт! Сьогодні ти пройдеш 6 покрокових етапів: ознайомишся з теорією, виконаєш 3 інтерактивні практики та пройдеш підсумковий тест. Твої результати автоматично надійдуть вчителю.
+        </p>
+
+        <form id="studentLoginForm" class="space-y-4">
+          <div>
+            <label for="inputStudentName" class="block text-sm font-semibold mb-1.5">Прізвище та ім'я *</label>
+            <input type="text" id="inputStudentName" required minlength="3" placeholder="Наприклад: Коваленко Олександр"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="selectStudentClass" class="block text-sm font-semibold mb-1.5">Обери клас *</label>
+              <select id="selectStudentClass"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition">
+                <option value="10-А">10-А</option>
+                <option value="10-Б">10-Б</option>
+                <option value="10-В">10-В</option>
+                <option value="10-Г">10-Г</option>
+                <option value="custom">Інший клас...</option>
+              </select>
+            </div>
+            <div id="customClassWrap" class="hidden">
+              <label for="inputCustomClass" class="block text-sm font-semibold mb-1.5">Впиши клас</label>
+              <input type="text" id="inputCustomClass" placeholder="Наприклад: 10-Д"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition" />
+            </div>
+          </div>
+
+          <button type="submit" id="startLessonBtn"
+            class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 mt-2">
+            <span>Почати урок</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>📊 Оцінювання: 12-бальна шкала</span>
+          <span>⏱️ Орієнтовний час: 35–40 хв</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РОБОЧА ОБЛАСТЬ УЧНЯ (СТЕППЕР + 6 КРОКІВ)
+         ====================================================================== -->
+    <section id="lessonWorkspace" class="hidden space-y-6">
+
+      <!-- ПОКРОКОВИЙ ПРОГРЕС-БАР (STEPPER) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+          <span id="stepperLabel">Крок 1 з 6</span>
+          <span id="stepperScorePreview" class="text-blue-600 dark:text-blue-400">Набрано балів: 0 / 12</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+          <div id="stepperProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-500 rounded-full transition-all duration-500" style="width: 16%;"></div>
+        </div>
+        <div class="grid grid-cols-6 gap-1.5 sm:gap-2" id="stepperButtons">
+          <!-- Генерується JS -->
+        </div>
+      </div>
+
+      <!-- ==================== КРОК 1: ЗАПИС ТЕМИ ТА МЕТИ ==================== -->
+      <div id="step-1" class="step-panel hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase">Крок 1 • Організаційний (+1 бал)</span>
+            <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">📅 Сьогодні: <span id="currentDateText"></span></span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-800/60">
+            <p class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">Тема уроку (запиши в зошит):</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-3">
+              Навчання в Інтернеті. Професії майбутнього — аналіз тенденцій на ринку праці. Роль інформаційних технологій в роботі сучасного працівника.
+            </h2>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              <strong>Мета уроку:</strong> дізнатися про сучасні платформи онлайн-освіти та концепцію навчання впродовж життя, проаналізувати тренди ринку праці, розрізняти Hard та Soft Skills і зрозуміти роль ІТ у різних професіях.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold mb-1">📚 Блок 1</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Дистанційна освіта, MOOC та Lifelong Learning</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold mb-1">🚀 Блок 2</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Професії майбутнього, Hard & Soft Skills</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold mb-1">💻 Блок 3 + Тест</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">ІТ-інструменти працівника та підсумковий тест</p>
+            </div>
+          </div>
+
+          <!-- Інтерактивне завдання Кроку 1 -->
+          <div class="p-5 rounded-2xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/30 dark:bg-blue-950/20 space-y-4">
+            <h3 class="font-bold text-base flex items-center gap-2">✍️ Завдання для старту (+1 бал)</h3>
+            <label class="flex items-start gap-3 cursor-pointer p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <input type="checkbox" id="step1Checkbox" class="w-5 h-5 mt-0.5 rounded accent-blue-600 cursor-pointer" />
+              <span class="text-sm font-medium">Я записав(ла) дату та тему уроку в робочий зошит.</span>
+            </label>
+            <div>
+              <label for="step1GoalInput" class="block text-sm font-semibold mb-1.5">
+                Яку професію або навичку майбутнього ти хотів(ла) б дослідити сьогодні? <span class="text-slate-400 font-normal">(мінімум 5 символів)</span>
+              </label>
+              <input type="text" id="step1GoalInput" placeholder="Наприклад: спеціаліст із кібербезпеки або робота з ШІ..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none text-sm" />
+            </div>
+            <button id="step1NextBtn" disabled
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:cursor-not-allowed text-white font-bold text-sm transition">
+              Зберегти та перейти до Кроку 2 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== КРОК 2: НАВЧАННЯ В ІНТЕРНЕТІ ==================== -->
+      <div id="step-2" class="step-panel hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold uppercase">Крок 2 • Теорія + Практика 1 (до 2 балів)</span>
+          </div>
+
+          <h2 class="text-2xl font-extrabold">🌐 Навчання в Інтернеті та концепція Lifelong Learning</h2>
+
+          <!-- Теоретичний матеріал -->
+          <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p>
+              Сьогодні знання оновлюються настільки швидко, що одного диплома на все життя вже недостатньо. Тому у світі панує концепція <strong>Lifelong Learning (навчання впродовж життя)</strong> — постійний саморозвиток та опанування нових навичок за допомогою цифрових технологій.
+            </p>
+            <p>
+              Основою сучасної онлайн-освіти є <strong>MOOC (Massive Open Online Courses)</strong> — масові відкриті онлайн-курси, де тисячі людей одночасно можуть слухати лекції провідних викладачів світу, виконувати тести та отримувати сертифікати.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+              <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50">
+                <h3 class="font-bold text-amber-800 dark:text-amber-300 mb-2">🇺🇦 Українські платформи</h3>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Prometheus</strong> — курси з ІТ, бізнесу, підготовки до НМТ.</li>
+                  <li><strong>EdEra</strong> — інтерактивні онлайн-курси та підручники.</li>
+                  <li><strong>Дія.Освіта</strong> — освітні серіали з цифрової грамотності та професій.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/50">
+                <h3 class="font-bold text-blue-800 dark:text-blue-300 mb-2">🌍 Міжнародні платформи</h3>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Coursera</strong> — курси від Google, Meta, Стенфорду та Єлю.</li>
+                  <li><strong>Khan Academy</strong> — безкоштовне вивчення математики, фізики, програмування.</li>
+                  <li><strong>edX / Udemy</strong> — університетські та практичні курси.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <h3 class="font-bold mb-2">⚖️ Переваги, виклики та цифрова самоорганізація</h3>
+              <p class="text-sm mb-2">
+                <strong>Переваги:</strong> гнучкий графік, доступність з будь-якої точки світу, індивідуальний темп.
+                <strong>Виклики:</strong> потрібна висока самодисципліна, менше живого спілкування, ризик натрапити на неякісний контент.
+              </p>
+              <p class="text-sm">
+                <strong>Правила самоорганізації:</strong> плануй конкретний час для навчання (метод Помодоро: 25 хв роботи / 5 хв перерви), вимикай сповіщення соцмереж та веди конспект.
+              </p>
+            </div>
+          </div>
+
+          <!-- Практика 1 -->
+          <div class="p-5 rounded-2xl border-2 border-indigo-200 dark:border-indigo-800 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-bold text-base">🎯 Практика №1: Перевір себе (4 питання, до 2 балів)</h3>
+              <span id="p1ScoreBadge" class="hidden px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold"></span>
+            </div>
+            <div id="practice1Container" class="space-y-4"></div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button id="checkPractice1Btn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+                Перевірити відповіді
+              </button>
+              <button id="step2NextBtn" class="hidden px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                Перейти до Кроку 3 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== КРОК 3: ПРОФЕСІЇ МАЙБУТНЬОГО ==================== -->
+      <div id="step-3" class="step-panel hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-xs font-bold uppercase">Крок 3 • Теорія + Практика 2 (до 2 балів)</span>
+          <h2 class="text-2xl font-extrabold">🚀 Професії майбутнього та тренди ринку праці</h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p>
+              Ринок праці стрімко трансформується під впливом 5 головних трендів: <strong>автоматизації</strong>, розвитку <strong>штучного інтелекту (ШІ)</strong>, зростання попиту на <strong>кібербезпеку</strong>, <strong>зеленої енергетики</strong> та <strong>біотехнологій</strong>.
+            </p>
+            <p>
+              Рутинні професії (касири, оператори базових кол-центрів, класичні діловоди) поступово автоматизуються. Натомість виникають нові високооплачувані спеціальності на перетині галузей:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-purple-600 dark:text-purple-400">🤖 Prompt-інженер</div>
+                <p class="text-xs mt-1">Налаштовує та створює ефективні запити для моделей генеративного ШІ.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-purple-600 dark:text-purple-400">📊 Аналітик даних</div>
+                <p class="text-xs mt-1">Аналізує великі масиви даних (Big Data) для прийняття бізнес-рішень.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-purple-600 dark:text-purple-400">🛡️ Спеціаліст з кібербезпеки</div>
+                <p class="text-xs mt-1">Захищає мережі, дані та цифрову інфраструктуру від кібератак.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-purple-600 dark:text-purple-400">🧬 Біоінформатик</div>
+                <p class="text-xs mt-1">Поєднує біологію та ІТ для розшифрування геномів і створення ліків.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-purple-600 dark:text-purple-400">🥽 Архітектор VR/AR світів</div>
+                <p class="text-xs mt-1">Проєктує віртуальні простори для навчання, медицини та розваг.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/50">
+                <h3 class="font-bold text-blue-700 dark:text-blue-300 mb-1">⚙️ Hard Skills (Технічні навички)</h3>
+                <p class="text-xs sm:text-sm">Конкретні професійні вміння, яких можна навчитися й чітко виміряти: програмування, знання іноземних мов, робота з Excel, дизайн у Figma, керування дроном.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/50">
+                <h3 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">🤝 Soft Skills (Гнучкі навички)</h3>
+                <p class="text-xs sm:text-sm">Надпрофесійні соціальні та особистісні якості, що важливі в будь-якій роботі: критичне мислення, командна робота, емоційний інтелект, адаптивність, тайм-менеджмент.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Практика 2: Розподіл Hard / Soft Skills -->
+          <div class="p-5 rounded-2xl border-2 border-purple-200 dark:border-purple-800 bg-purple-50/30 dark:bg-purple-950/20 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-bold text-base">🎯 Практика №2: Розподіли навички на Hard Skills та Soft Skills (до 2 балів)</h3>
+              <span id="p2ScoreBadge" class="hidden px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold"></span>
+            </div>
+            <div id="practice2Container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button id="checkPractice2Btn" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm transition">
+                Перевірити розподіл
+              </button>
+              <button id="step3NextBtn" class="hidden px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                Перейти до Кроку 4 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== КРОК 4: РОЛЬ ІТ В РОБОТІ ПРАЦІВНИКА ==================== -->
+      <div id="step-4" class="step-panel hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 text-xs font-bold uppercase">Крок 4 • Теорія + Практика 3 (до 2 балів)</span>
+          <h2 class="text-2xl font-extrabold">💻 Роль інформаційних технологій у роботі сучасного працівника</h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p>
+              Сьогодні інформаційні технології потрібні не лише програмістам — вони стали щоденним інструментом лікаря, агронома, вчителя, фінансиста та дизайнера. ІТ дозволяють автоматизувати рутину, працювати віддалено та приймати точніші рішення.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold mb-1">☁️ Хмарні офіси та командна робота</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Google Workspace, Microsoft 365</strong> — спільне редагування документів онлайн. <strong>Notion, Trello</strong> — планування завдань і проєктів.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="font-bold mb-1">✨ ШІ-асистенти та автоматизація</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Gemini, ChatGPT, Copilot</strong> допомагають готувати звіти, перекладати тексти, генерувати ідеї та писати формули.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800/50 text-sm">
+              <h3 class="font-bold text-teal-800 dark:text-teal-300 mb-2">🌍 Приклади ІТ у різних галузях:</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Медицина:</strong> телемедицина, електронні медкарти (eHealth), ШІ-аналіз рентген-знімків.</li>
+                <li><strong>Агросектор:</strong> агродрони для обприскування полів, супутниковий моніторинг врожаю.</li>
+                <li><strong>Фінанси:</strong> мобільний банкінг, автоматичний захист від шахрайства (Anti-Fraud).</li>
+                <li><strong>Освіта та дизайн:</strong> VR-лабораторії, інтерактивні платформи, графічні редактори (Figma, Blender).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Практика 3 -->
+          <div class="p-5 rounded-2xl border-2 border-teal-200 dark:border-teal-800 bg-teal-50/30 dark:bg-teal-950/20 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-bold text-base">🎯 Практика №3: Обери найкращий ІТ-інструмент для задачі (до 2 балів)</h3>
+              <span id="p3ScoreBadge" class="hidden px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold"></span>
+            </div>
+            <div id="practice3Container" class="space-y-4"></div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button id="checkPractice3Btn" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition">
+                Перевірити відповіді
+              </button>
+              <button id="step4NextBtn" class="hidden px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                Перейти до Підсумкового тесту →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== КРОК 5: ПІДСУМКОВИЙ ТЕСТ ==================== -->
+      <div id="step-5" class="step-panel hidden animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-bold uppercase">Крок 5 • Узагальнений тест (до 5 балів)</span>
+            <span id="testAnsweredCounter" class="text-xs font-bold text-slate-500">Відповідей: 0 / 10</span>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-extrabold mb-2">📝 Підсумковий тест за темою уроку</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              Обери одну правильну відповідь у кожному з 10 питань. Кожна правильна відповідь дає 0.5 бала (максимум 5 балів за тест + до 7 балів за попередні кроки = 12 балів).
+            </p>
+          </div>
+
+          <div id="finalTestContainer" class="space-y-5"></div>
+
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+            <button id="submitFinalTestBtn"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-md transition">
+              ✅ Завершити тест і здати роботу
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== КРОК 6: РЕЗУЛЬТАТИ ТА РЕФЛЕКСІЯ ==================== -->
+      <div id="step-6" class="step-panel hidden animate-fade-in space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase">Крок 6 • Підсумок уроку</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+              Результат успішно надіслано вчителю ✅
+            </span>
+          </div>
+
+          <!-- Картка оцінки -->
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex flex-col sm:flex-row items-center justify-between gap-6 mb-6 shadow-md">
+            <div>
+              <p class="text-blue-100 text-sm font-medium mb-1" id="resStudentInfo">Учень • Клас</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Твоя підсумкова оцінка</h2>
+              <span id="resLevelBadge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Високий рівень</span>
+            </div>
+            <div class="w-24 h-24 rounded-full bg-white text-blue-700 flex flex-col items-center justify-center shadow-lg shrink-0">
+              <span id="resFinalGrade" class="text-4xl font-extrabold leading-none">12</span>
+              <span class="text-[11px] font-bold text-slate-500">з 12</span>
+            </div>
+          </div>
+
+          <!-- Деталізація балів -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6 text-center">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500">Крок 1 (Тема)</div>
+              <div class="text-lg font-bold mt-1" id="bdStep1">1 / 1</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500">Практика 1</div>
+              <div class="text-lg font-bold mt-1" id="bdStep2">0 / 2</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500">Практика 2</div>
+              <div class="text-lg font-bold mt-1" id="bdStep3">0 / 2</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500">Практика 3</div>
+              <div class="text-lg font-bold mt-1" id="bdStep4">0 / 2</div>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 col-span-2 sm:col-span-1">
+              <div class="text-xs text-blue-600 dark:text-blue-400 font-semibold">Тест (10 пит.)</div>
+              <div class="text-lg font-bold mt-1 text-blue-700 dark:text-blue-300" id="bdTest">0 / 5</div>
+            </div>
+          </div>
+
+          <!-- Рефлексія -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4 mb-6">
+            <h3 class="font-bold text-base">💬 Рефлексія: поділися враженням із вчителем</h3>
+            <div class="flex flex-wrap gap-3" id="reflectionEmotions">
+              <button type="button" data-emotion="🔥 Супер" class="emotion-btn px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-semibold hover:border-blue-500 transition">🔥 Супер</button>
+              <button type="button" data-emotion="🙂 Зрозуміло" class="emotion-btn px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-semibold hover:border-blue-500 transition">🙂 Зрозуміло</button>
+              <button type="button" data-emotion="🤔 Є питання" class="emotion-btn px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-semibold hover:border-blue-500 transition">🤔 Є питання</button>
+            </div>
+            <textarea id="reflectionComment" rows="2" placeholder="Напиши короткий коментар або запитання вчителю (необов'язково)..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <button id="saveReflectionBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">
+              💾 Надіслати відгук вчителю
+            </button>
+          </div>
+
+          <!-- Розбір відповідей тесту -->
+          <div>
+            <h3 class="font-bold text-base mb-3">🔍 Розбір відповідей підсумкового тесту</h3>
+            <div id="testReviewContainer" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         КАБІНЕТ ВЧИТЕЛЯ (ЖУРНАЛ ОЦІНОК)
+         ====================================================================== -->
+    <section id="teacherDashboard" class="hidden animate-fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold flex items-center gap-2">👨‍🏫 Кабінет вчителя — Журнал оцінок</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Оновлення результатів учнів у реальному часі</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="exportCsvBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+            📥 Експорт у CSV (Excel)
+          </button>
+          <button id="closeTeacherBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition">
+            ← Повернутися до уроку
+          </button>
+        </div>
+      </div>
+
+      <!-- Аналітика -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Усього учнів</div>
+          <div class="text-3xl font-extrabold mt-1" id="statTotal">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Завершили урок</div>
+          <div class="text-3xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400" id="statCompleted">0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Середній бал</div>
+          <div class="text-3xl font-extrabold mt-1 text-blue-600 dark:text-blue-400" id="statAvg">0.0</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Найвищий бал</div>
+          <div class="text-3xl font-extrabold mt-1 text-purple-600 dark:text-purple-400" id="statMax">0</div>
+        </div>
+      </div>
+
+      <!-- Фільтри -->
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap gap-3">
+        <input type="text" id="teacherSearchInput" placeholder="🔍 Пошук за прізвищем або ім'ям..."
+          class="flex-1 min-w-[200px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+        <select id="teacherClassFilter"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">Усі класи</option>
+        </select>
+      </div>
+
+      <!-- Таблиця оцінок -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs uppercase text-slate-500 dark:text-slate-400">
+                <th class="py-3.5 px-4 font-bold">Прізвище та ім'я</th>
+                <th class="py-3.5 px-4 font-bold">Клас</th>
+                <th class="py-3.5 px-4 font-bold">Статус</th>
+                <th class="py-3.5 px-4 font-bold">Практика (з 7)</th>
+                <th class="py-3.5 px-4 font-bold">Тест (з 10)</th>
+                <th class="py-3.5 px-4 font-bold">Оцінка (1–12)</th>
+                <th class="py-3.5 px-4 font-bold">Час здачі</th>
+                <th class="py-3.5 px-4 font-bold text-right">Дії</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td colspan="8" class="py-10 text-center text-slate-400">Завантаження даних...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       МОДАЛЬНЕ ВІКНО: PIN-КОД ВЧИТЕЛЯ
+       ======================================================================== -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-lg font-extrabold mb-1">🔐 Вхід у Кабінет вчителя</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Введіть PIN-код для доступу до журналу оцінок. <span class="block mt-1 text-blue-600 dark:text-blue-400">(Підказка для тестування: 1234)</span></p>
+      <input type="password" id="pinInput" maxlength="8" placeholder="••••"
+        class="w-full text-center text-2xl tracking-widest px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 mb-3 outline-none focus:ring-2 focus:ring-blue-500" />
+      <p id="pinError" class="hidden text-xs text-rose-600 font-semibold mb-3">❌ Невірний PIN-код. Спробуйте ще раз.</p>
+      <div class="flex gap-2">
+        <button id="cancelPinBtn" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Скасувати</button>
+        <button id="confirmPinBtn" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Увійти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       МОДАЛЬНЕ ВІКНО: ДЕТАЛІ УЧНЯ
+       ======================================================================== -->
+  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 shadow-2xl animate-fade-in max-h-[85vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold" id="detModalTitle">Деталі роботи</h3>
+        <button id="closeDetailsBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div id="detModalBody" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       МОДАЛЬНЕ ВІКНО: ПІДТВЕРДЖЕННЯ ВИДАЛЕННЯ
+       ======================================================================== -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-lg font-extrabold mb-2">🗑️ Видалити запис?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5" id="deleteModalText">Ви впевнені, що хочете видалити цей запис із журналу?</p>
+      <div class="flex gap-2">
+        <button id="cancelDeleteBtn" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Скасувати</button>
+        <button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Видалити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST-СПОВІЩЕННЯ -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300"></div>
+
+  <!-- ========================================================================
+       ЛОГІКА ДОДАТКУ + FIREBASE FIRESTORE
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ------------------------------------------------------------------------
+       1. ІНІЦІАЛІЗАЦІЯ FIREBASE (із дотриманням усіх правил безпеки)
+       ------------------------------------------------------------------------ */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useFirebase = false;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+          useFirebase = true;
+        }
+      } catch (err) {
+        console.error("Firebase init error, using fallback:", err);
+        useFirebase = false;
+      }
+    }
+
+    // Локальне резервне сховище (на випадок офлайну або запуску без конфігу)
+    let fallbackRecords = [];
+    function getLocalRecords() {
+      try {
+        const raw = localStorage.getItem('lesson10_results_backup');
+        return raw ? JSON.parse(raw) : fallbackRecords;
+      } catch { return fallbackRecords; }
+    }
+    function saveLocalRecord(record) {
+      const list = getLocalRecords();
+      const idx = list.findIndex(r => r.id === record.id);
+      if (idx >= 0) list[idx] = { ...list[idx], ...record };
+      else list.push(record);
+      fallbackRecords = list;
+      try { localStorage.setItem('lesson10_results_backup', JSON.stringify(list)); } catch {}
+    }
+    function deleteLocalRecord(id) {
+      const list = getLocalRecords().filter(r => r.id !== id);
+      fallbackRecords = list;
+      try { localStorage.setItem('lesson10_results_backup', JSON.stringify(list)); } catch {}
+    }
+
+    async function saveStudentToDB(record) {
+      saveLocalRecord(record);
+      if (!useFirebase || !db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'lesson_results', record.id);
+        await setDoc(ref, record, { merge: true });
+      } catch (e) {
+        console.error("Firestore save error:", e);
+      }
+    }
+
+    async function deleteStudentFromDB(id) {
+      deleteLocalRecord(id);
+      if (!useFirebase || !db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'lesson_results', id);
+        await deleteDoc(ref);
+      } catch (e) {
+        console.error("Firestore delete error:", e);
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       2. ДАНІ УРОКУ (ПРАКТИКИ ТА ФІНАЛЬНИЙ ТЕСТ)
+       ------------------------------------------------------------------------ */
+    const practice1Data = [
+      {
+        q: "1. Правда чи міф? Концепція Lifelong Learning означає, що після отримання диплома університету вчитися більше не потрібно.",
+        opts: ["Правда", "Міф"],
+        ans: 1,
+        exp: "Міф! Lifelong Learning — це безперервне навчання та саморозвиток протягом усього життя."
+      },
+      {
+        q: "2. Яку українську платформу найкраще обрати, щоб подивитися короткі освітні серіали з цифрової грамотності?",
+        opts: ["Дія.Освіта", "Photoshop", "Excel"],
+        ans: 0,
+        exp: "Дія.Освіта спеціалізується на безкоштовних освітніх серіалах із цифрових навичок та сучасних професій."
+      },
+      {
+        q: "3. Що означає абревіатура MOOC?",
+        opts: ["Мобільний офіс онлайн-комунікації", "Масові відкриті онлайн-курси", "Міжнародний освітній центр"],
+        ans: 1,
+        exp: "MOOC — Massive Open Online Courses (масові відкриті онлайн-курси)."
+      },
+      {
+        q: "4. Правда чи міф? Онлайн-навчання вимагає високого рівня самодисципліни та вміння планувати час.",
+        opts: ["Правда", "Міф"],
+        ans: 0,
+        exp: "Правда! Гнучкий графік — це перевага, але без самоорганізації легко відкладати навчання."
+      }
+    ];
+
+    const practice2Data = [
+      { id: "sk1", label: "Програмування мовою Python", type: "hard", exp: "Технічна навичка (Hard Skill), яку можна чітко перевірити." },
+      { id: "sk2", label: "Критичне мислення", type: "soft", exp: "Гнучка навичка (Soft Skill), важлива в будь-якій професії." },
+      { id: "sk3", label: "Робота з таблицями Excel / SQL", type: "hard", exp: "Конкретне технічне вміння (Hard Skill)." },
+      { id: "sk4", label: "Емоційний інтелект та емпатія", type: "soft", exp: "Соціальна навичка взаємодії з людьми (Soft Skill)." },
+      { id: "sk5", label: "Налаштування кіберзахисту мережі", type: "hard", exp: "Професійна технічна компетенція (Hard Skill)." },
+      { id: "sk6", label: "Командна робота та адаптивність", type: "soft", exp: "Надпрофесійна гнучка навичка (Soft Skill)." }
+    ];
+
+    const practice3Data = [
+      {
+        q: "1. Команді з 5 учнів потрібно одночасно редагувати спільну презентацію та текстовий звіт із різних комп'ютерів. Що обрати?",
+        opts: ["Google Workspace (Документи / Презентації)", "Paint", "Калькулятор"],
+        ans: 0,
+        exp: "Хмарні офіси (Google Workspace, Microsoft 365) створені саме для спільної роботи в реальному часі."
+      },
+      {
+        q: "2. Менеджеру проєкту потрібно розподілити завдання між працівниками, встановити дедлайни та бачити прогрес на дошці.",
+        opts: ["Медіаплеєр", "Trello або Notion", "Архіватор ZIP"],
+        ans: 1,
+        exp: "Trello та Notion — сучасні таск-трекери для управління проєктами."
+      },
+      {
+        q: "3. Фермер хоче швидко перевірити стан посівів на великому полі та точково внести добрива.",
+        opts: ["Агродрони та супутниковий моніторинг", "Звичайний текстовий редактор", "Месенджер"],
+        ans: 0,
+        exp: "В агросекторі агродрони та GPS-моніторинг забезпечують точне землеробство."
+      },
+      {
+        q: "4. Працівнику потрібно швидко згенерувати ідеї для статті, перевірити стиль тексту або пояснити складну формулу.",
+        opts: ["ШІ-асистент (Gemini / ChatGPT)", "Антивірус", "Графічний планшет"],
+        ans: 0,
+        exp: "Генеративні ШІ-асистенти допомагають автоматизувати рутину та прискорюють роботу з текстами."
+      }
+    ];
+
+    const finalTestData = [
+      { q: "1. Що є головною ідеєю концепції «Lifelong Learning»?", opts: ["Навчання лише до 18 років", "Безперервне навчання протягом усього життя", "Навчання тільки за підручниками", "Обов'язкове вивчення лише ІТ"], ans: 1 },
+      { q: "2. Яка з наведених платформ є українською?", opts: ["Coursera", "Khan Academy", "Prometheus", "edX"], ans: 2 },
+      { q: "3. Який формат навчання дозволяє переглядати лекції у будь-який зручний час без прив'язки до розкладу?", opts: ["Асинхронний", "Лише очний", "Синхронний вебінар", "Екзаменаційний"], ans: 0 },
+      { q: "4. Яка професія належить до професій майбутнього на перетині біології та ІТ?", opts: ["Друкарка", "Біоінформатик", "Ліхтарник", "Касир"], ans: 1 },
+      { q: "5. Чим займається Prompt-інженер?", opts: ["Ремонтує монітори", "Створює ефективні запити та налаштовує роботу ШІ", "Прокладає інтернет-кабелі", "Веде паперовий архів"], ans: 1 },
+      { q: "6. Яка навичка належить до Soft Skills?", opts: ["Написання коду на JavaScript", "Володіння Photoshop", "Уміння працювати в команді та адаптивність", "Налаштування роутера"], ans: 2 },
+      { q: "7. Який фактор є ключовим трендом сучасного ринку праці?", opts: ["Відмова від хмарних сервісів", "Автоматизація рутинних задач за допомогою ШІ", "Зникнення кібербезпеки", "Заборона віддаленої роботи"], ans: 1 },
+      { q: "8. Як ІТ найчастіше використовуються в сучасній медицині?", opts: ["Тільки для друку рецептів", "Телемедицина, електронні медкарти та ШІ-діагностика", "У медицині ІТ не застосовують", "Лише для ведення соцмереж"], ans: 1 },
+      { q: "9. Який інструмент призначений для командного планування завдань?", opts: ["Notion / Trello", "Калькулятор", "Диктофон", "Блокнот"], ans: 0 },
+      { q: "10. Що допомагає підвищити ефективність самостійного онлайн-навчання?", opts: ["Увімкнені сповіщення всіх соцмереж", "Чіткий графік, конспектування та метод Помодоро", "Навчання лише раз на місяць", "Ігнорування практичних завдань"], ans: 1 }
+    ];
+
+    /* ------------------------------------------------------------------------
+       3. СТАН ДОДАТКУ
+       ------------------------------------------------------------------------ */
+    let studentState = {
+      id: null,
+      studentName: '',
+      studentClass: '',
+      status: 'in_progress',
+      currentStep: 1,
+      maxUnlockedStep: 1,
+      step1Goal: '',
+      scores: { step1: 0, step2: 0, step3: 0, step4: 0, testPoints: 0, testCorrect: 0 },
+      totalGrade: 0,
+      testAnswers: {},
+      reflectionEmotion: '',
+      reflectionComment: '',
+      startedAt: null,
+      completedAt: null
+    };
+
+    let allTeacherRecords = [];
+    let unsubscribeTeacher = null;
+    let pendingDeleteId = null;
+
+    /* ------------------------------------------------------------------------
+       4. УТИЛІТИ (TOAST, ТЕМА, ОЦІНЮВАННЯ)
+       ------------------------------------------------------------------------ */
+    const toastEl = document.getElementById('toast');
+    let toastTimeout;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function getLevelInfo(grade) {
+      if (grade >= 10) return { label: 'Високий', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' };
+      if (grade >= 7) return { label: 'Достатній', cls: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' };
+      if (grade >= 4) return { label: 'Середній', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' };
+      return { label: 'Початковий', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300' };
+    }
+
+    function calcPracticeTotal(scores) {
+      return Math.round(((scores.step1 || 0) + (scores.step2 || 0) + (scores.step3 || 0) + (scores.step4 || 0)) * 10) / 10;
+    }
+
+    function calcFinalGrade(scores) {
+      const raw = calcPracticeTotal(scores) + (scores.testPoints || 0);
+      return Math.max(1, Math.min(12, Math.round(raw)));
+    }
+
+    // Тема
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Сьогоднішня дата
+    document.getElementById('currentDateText').textContent = new Date().toLocaleDateString('uk-UA', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    /* ------------------------------------------------------------------------
+       5. ЕКРАН ВХОДУ УЧНЯ
+       ------------------------------------------------------------------------ */
+    const selectClassEl = document.getElementById('selectStudentClass');
+    const customClassWrap = document.getElementById('customClassWrap');
+    const inputCustomClass = document.getElementById('inputCustomClass');
+
+    selectClassEl.addEventListener('change', () => {
+      customClassWrap.classList.toggle('hidden', selectClassEl.value !== 'custom');
+    });
+
+    document.getElementById('studentLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inputStudentName').value.trim();
+      const cls = selectClassEl.value === 'custom' ? inputCustomClass.value.trim() : selectClassEl.value;
+      if (name.length < 3) { showToast('Введіть прізвище та ім’я (мінімум 3 символи)'); return; }
+      if (!cls) { showToast('Вкажіть ваш клас'); return; }
+
+      studentState.id = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      studentState.studentName = name;
+      studentState.studentClass = cls;
+      studentState.startedAt = new Date().toISOString();
+
+      document.getElementById('headerStudentName').textContent = name;
+      document.getElementById('headerStudentClass').textContent = cls;
+      document.getElementById('studentHeaderBadge').classList.remove('hidden');
+      document.getElementById('studentHeaderBadge').classList.add('flex');
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('lessonWorkspace').classList.remove('hidden');
+
+      renderStepper();
+      goToStep(1);
+      await saveStudentToDB(studentState);
+      showToast(`Успішного уроку, ${name}!`);
+    });
+
+    /* ------------------------------------------------------------------------
+       6. СТЕППЕР ТА НАВІГАЦІЯ ПО КРОКАХ
+       ------------------------------------------------------------------------ */
+    const stepNames = ['1. Тема', '2. Освіта', '3. Професії', '4. Роль ІТ', '5. Тест', '6. Результат'];
+
+    function renderStepper() {
+      const container = document.getElementById('stepperButtons');
+      container.innerHTML = '';
+      stepNames.forEach((label, idx) => {
+        const stepNum = idx + 1;
+        const isCurrent = studentState.currentStep === stepNum;
+        const isUnlocked = stepNum <= studentState.maxUnlockedStep;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !isUnlocked;
+        btn.className = `py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate border ${
+          isCurrent
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : isUnlocked
+            ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 hover:bg-blue-100'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-transparent cursor-not-allowed'
+        }`;
+        btn.textContent = label;
+        btn.addEventListener('click', () => { if (isUnlocked) goToStep(stepNum); });
+        container.appendChild(btn);
+      });
+
+      document.getElementById('stepperLabel').textContent = `Крок ${studentState.currentStep} з 6`;
+      const curPoints = Math.round((calcPracticeTotal(studentState.scores) + studentState.scores.testPoints) * 10) / 10;
+      document.getElementById('stepperScorePreview').textContent = `Набрано балів: ${curPoints} / 12`;
+      document.getElementById('stepperProgressBar').style.width = `${(studentState.currentStep / 6) * 100}%`;
+    }
+
+    function goToStep(num) {
+      studentState.currentStep = num;
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`step-${num}`).classList.remove('hidden');
+      renderStepper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ------------------------------------------------------------------------
+       7. КРОК 1: ЗАПИС ТЕМИ
+       ------------------------------------------------------------------------ */
+    const step1Checkbox = document.getElementById('step1Checkbox');
+    const step1GoalInput = document.getElementById('step1GoalInput');
+    const step1NextBtn = document.getElementById('step1NextBtn');
+
+    function validateStep1() {
+      const ok = step1Checkbox.checked && step1GoalInput.value.trim().length >= 5;
+      step1NextBtn.disabled = !ok;
+    }
+    step1Checkbox.addEventListener('change', validateStep1);
+    step1GoalInput.addEventListener('input', validateStep1);
+
+    step1NextBtn.addEventListener('click', async () => {
+      studentState.step1Goal = step1GoalInput.value.trim();
+      studentState.scores.step1 = 1;
+      studentState.maxUnlockedStep = Math.max(studentState.maxUnlockedStep, 2);
+      await saveStudentToDB(studentState);
+      showToast('+1 бал за старт уроку!');
+      goToStep(2);
+    });
+
+    /* ------------------------------------------------------------------------
+       8. КРОК 2: ПРАКТИКА 1
+       ------------------------------------------------------------------------ */
+    const p1Container = document.getElementById('practice1Container');
+    const p1Answers = {};
+
+    practice1Data.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2.5';
+      div.innerHTML = `
+        <p class="font-semibold text-sm">${item.q}</p>
+        <div class="flex flex-wrap gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="p1-opt px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium hover:border-indigo-500 transition">${opt}</button>
+          `).join('')}
+        </div>
+        <p id="p1-fb-${idx}" class="hidden text-xs font-medium pt-1"></p>
+      `;
+      p1Container.appendChild(div);
+    });
+
+    p1Container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.p1-opt');
+      if (!btn || btn.disabled) return;
+      const qIdx = btn.dataset.q;
+      const oIdx = parseInt(btn.dataset.o, 10);
+      p1Answers[qIdx] = oIdx;
+      p1Container.querySelectorAll(`.p1-opt[data-q="${qIdx}"]`).forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+      });
+      btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+    });
+
+    document.getElementById('checkPractice1Btn').addEventListener('click', async () => {
+      if (Object.keys(p1Answers).length < practice1Data.length) {
+        showToast('Дай відповідь на всі 4 питання!');
+        return;
+      }
+      let correct = 0;
+      practice1Data.forEach((item, idx) => {
+        const chosen = p1Answers[idx];
+        const fb = document.getElementById(`p1-fb-${idx}`);
+        p1Container.querySelectorAll(`.p1-opt[data-q="${idx}"]`).forEach(b => b.disabled = true);
+        if (chosen === item.ans) {
+          correct++;
+          fb.textContent = '✅ Правильно! ' + item.exp;
+          fb.className = 'text-xs font-medium pt-1 text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = '❌ Помилка. ' + item.exp;
+          fb.className = 'text-xs font-medium pt-1 text-rose-600 dark:text-rose-400';
+        }
+      });
+      const pts = correct * 0.5;
+      studentState.scores.step2 = pts;
+      studentState.maxUnlockedStep = Math.max(studentState.maxUnlockedStep, 3);
+      document.getElementById('p1ScoreBadge').textContent = `Результат: ${pts} / 2 бали`;
+      document.getElementById('p1ScoreBadge').classList.remove('hidden');
+      document.getElementById('checkPractice1Btn').classList.add('hidden');
+      document.getElementById('step2NextBtn').classList.remove('hidden');
+      renderStepper();
+      await saveStudentToDB(studentState);
+    });
+
+    document.getElementById('step2NextBtn').addEventListener('click', () => goToStep(3));
+
+    /* ------------------------------------------------------------------------
+       9. КРОК 3: ПРАКТИКА 2 (HARD / SOFT SKILLS)
+       ------------------------------------------------------------------------ */
+    const p2Container = document.getElementById('practice2Container');
+    const p2Answers = {};
+
+    practice2Data.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2.5';
+      div.innerHTML = `
+        <p class="font-semibold text-sm">${item.label}</p>
+        <div class="flex gap-2">
+          <button type="button" data-id="${item.id}" data-type="hard" class="p2-opt flex-1 py-2 px-3 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold hover:border-blue-500 transition">⚙️ Hard Skill</button>
+          <button type="button" data-id="${item.id}" data-type="soft" class="p2-opt flex-1 py-2 px-3 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold hover:border-emerald-500 transition">🤝 Soft Skill</button>
+        </div>
+        <p id="p2-fb-${item.id}" class="hidden text-xs font-medium"></p>
+      `;
+      p2Container.appendChild(div);
+    });
+
+    p2Container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.p2-opt');
+      if (!btn || btn.disabled) return;
+      const id = btn.dataset.id;
+      const type = btn.dataset.type;
+      p2Answers[id] = type;
+      p2Container.querySelectorAll(`.p2-opt[data-id="${id}"]`).forEach(b => {
+        b.classList.remove('bg-purple-600', 'text-white', 'border-purple-600');
+      });
+      btn.classList.add('bg-purple-600', 'text-white', 'border-purple-600');
+    });
+
+    document.getElementById('checkPractice2Btn').addEventListener('click', async () => {
+      if (Object.keys(p2Answers).length < practice2Data.length) {
+        showToast('Класифікуй усі 6 навичок!');
+        return;
+      }
+      let correct = 0;
+      practice2Data.forEach(item => {
+        const fb = document.getElementById(`p2-fb-${item.id}`);
+        p2Container.querySelectorAll(`.p2-opt[data-id="${item.id}"]`).forEach(b => b.disabled = true);
+        if (p2Answers[item.id] === item.type) {
+          correct++;
+          fb.textContent = '✅ Вірно! ' + item.exp;
+          fb.className = 'text-xs font-medium text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = '❌ Не зовсім. ' + item.exp;
+          fb.className = 'text-xs font-medium text-rose-600 dark:text-rose-400';
+        }
+      });
+      const pts = Math.round((correct / practice2Data.length) * 2 * 10) / 10;
+      studentState.scores.step3 = pts;
+      studentState.maxUnlockedStep = Math.max(studentState.maxUnlockedStep, 4);
+      document.getElementById('p2ScoreBadge').textContent = `Результат: ${pts} / 2 бали (${correct}/6)`;
+      document.getElementById('p2ScoreBadge').classList.remove('hidden');
+      document.getElementById('checkPractice2Btn').classList.add('hidden');
+      document.getElementById('step3NextBtn').classList.remove('hidden');
+      renderStepper();
+      await saveStudentToDB(studentState);
+    });
+
+    document.getElementById('step3NextBtn').addEventListener('click', () => goToStep(4));
+
+    /* ------------------------------------------------------------------------
+       10. КРОК 4: ПРАКТИКА 3
+       ------------------------------------------------------------------------ */
+    const p3Container = document.getElementById('practice3Container');
+    const p3Answers = {};
+
+    practice3Data.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2.5';
+      div.innerHTML = `
+        <p class="font-semibold text-sm">${item.q}</p>
+        <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="p3-opt px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-medium text-left hover:border-teal-500 transition">${opt}</button>
+          `).join('')}
+        </div>
+        <p id="p3-fb-${idx}" class="hidden text-xs font-medium pt-1"></p>
+      `;
+      p3Container.appendChild(div);
+    });
+
+    p3Container.addEventListener('click', (e) => {
+      const btn = e.target.closest('.p3-opt');
+      if (!btn || btn.disabled) return;
+      const qIdx = btn.dataset.q;
+      p3Answers[qIdx] = parseInt(btn.dataset.o, 10);
+      p3Container.querySelectorAll(`.p3-opt[data-q="${qIdx}"]`).forEach(b => {
+        b.classList.remove('bg-teal-600', 'text-white', 'border-teal-600');
+      });
+      btn.classList.add('bg-teal-600', 'text-white', 'border-teal-600');
+    });
+
+    document.getElementById('checkPractice3Btn').addEventListener('click', async () => {
+      if (Object.keys(p3Answers).length < practice3Data.length) {
+        showToast('Обери інструмент для всіх 4 ситуацій!');
+        return;
+      }
+      let correct = 0;
+      practice3Data.forEach((item, idx) => {
+        const fb = document.getElementById(`p3-fb-${idx}`);
+        p3Container.querySelectorAll(`.p3-opt[data-q="${idx}"]`).forEach(b => b.disabled = true);
+        if (p3Answers[idx] === item.ans) {
+          correct++;
+          fb.textContent = '✅ Правильно! ' + item.exp;
+          fb.className = 'text-xs font-medium pt-1 text-emerald-600 dark:text-emerald-400';
+        } else {
+          fb.textContent = '❌ Помилка. ' + item.exp;
+          fb.className = 'text-xs font-medium pt-1 text-rose-600 dark:text-rose-400';
+        }
+      });
+      const pts = correct * 0.5;
+      studentState.scores.step4 = pts;
+      studentState.maxUnlockedStep = Math.max(studentState.maxUnlockedStep, 5);
+      document.getElementById('p3ScoreBadge').textContent = `Результат: ${pts} / 2 бали`;
+      document.getElementById('p3ScoreBadge').classList.remove('hidden');
+      document.getElementById('checkPractice3Btn').classList.add('hidden');
+      document.getElementById('step4NextBtn').classList.remove('hidden');
+      renderStepper();
+      await saveStudentToDB(studentState);
+    });
+
+    document.getElementById('step4NextBtn').addEventListener('click', () => goToStep(5));
+
+    /* ------------------------------------------------------------------------
+       11. КРОК 5: УЗАГАЛЬНЕНИЙ ТЕСТ (10 ПИТАНЬ)
+       ------------------------------------------------------------------------ */
+    const testContainer = document.getElementById('finalTestContainer');
+
+    finalTestData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3';
+      card.innerHTML = `
+        <p class="font-bold text-sm sm:text-base">${item.q}</p>
+        <div class="space-y-2">
+          ${item.opts.map((opt, oIdx) => `
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-400 transition">
+              <input type="radio" name="ftest_${idx}" value="${oIdx}" class="w-4 h-4 accent-blue-600" />
+              <span class="text-sm">${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+      testContainer.appendChild(card);
+    });
+
+    testContainer.addEventListener('change', (e) => {
+      if (e.target.type === 'radio') {
+        const qIdx = e.target.name.split('_')[1];
+        studentState.testAnswers[qIdx] = parseInt(e.target.value, 10);
+        document.getElementById('testAnsweredCounter').textContent = `Відповідей: ${Object.keys(studentState.testAnswers).length} / ${finalTestData.length}`;
+      }
+    });
+
+    document.getElementById('submitFinalTestBtn').addEventListener('click', async () => {
+      if (Object.keys(studentState.testAnswers).length < finalTestData.length) {
+        showToast(`Відповідай на всі питання (залишилось ${finalTestData.length - Object.keys(studentState.testAnswers).length})`);
+        return;
+      }
+
+      let correct = 0;
+      finalTestData.forEach((item, idx) => {
+        if (studentState.testAnswers[idx] === item.ans) correct++;
+      });
+
+      studentState.scores.testCorrect = correct;
+      studentState.scores.testPoints = correct * 0.5;
+      studentState.totalGrade = calcFinalGrade(studentState.scores);
+      studentState.status = 'completed';
+      studentState.completedAt = new Date().toISOString();
+      studentState.maxUnlockedStep = 6;
+
+      await saveStudentToDB(studentState);
+      renderResultsStep();
+      goToStep(6);
+      showToast('Роботу успішно здано вчителю! ✅');
+    });
+
+    /* ------------------------------------------------------------------------
+       12. КРОК 6: РЕЗУЛЬТАТИ ТА РЕФЛЕКСІЯ
+       ------------------------------------------------------------------------ */
+    function renderResultsStep() {
+      document.getElementById('resStudentInfo').textContent = `${studentState.studentName} • ${studentState.studentClass}`;
+      document.getElementById('resFinalGrade').textContent = studentState.totalGrade;
+      const lvl = getLevelInfo(studentState.totalGrade);
+      document.getElementById('resLevelBadge').textContent = `${lvl.label} рівень`;
+
+      document.getElementById('bdStep1').textContent = `${studentState.scores.step1} / 1`;
+      document.getElementById('bdStep2').textContent = `${studentState.scores.step2} / 2`;
+      document.getElementById('bdStep3').textContent = `${studentState.scores.step3} / 2`;
+      document.getElementById('bdStep4').textContent = `${studentState.scores.step4} / 2`;
+      document.getElementById('bdTest').textContent = `${studentState.scores.testPoints} / 5 (${studentState.scores.testCorrect}/10)`;
+
+      const revContainer = document.getElementById('testReviewContainer');
+      revContainer.innerHTML = '';
+      finalTestData.forEach((item, idx) => {
+        const chosen = studentState.testAnswers[idx];
+        const isOk = chosen === item.ans;
+        const div = document.createElement('div');
+        div.className = `p-3.5 rounded-xl border text-xs sm:text-sm ${
+          isOk
+            ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/50'
+            : 'bg-rose-50/60 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800/50'
+        }`;
+        div.innerHTML = `
+          <p class="font-bold mb-1">${item.q}</p>
+          <p>Твоя відповідь: <strong class="${isOk ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">${item.opts[chosen]}</strong> ${isOk ? '✅' : '❌'}</p>
+          ${!isOk ? `<p class="text-emerald-700 dark:text-emerald-300 mt-0.5">Правильна відповідь: <strong>${item.opts[item.ans]}</strong></p>` : ''}
+        `;
+        revContainer.appendChild(div);
+      });
+    }
+
+    // Рефлексія
+    document.querySelectorAll('.emotion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50', 'dark:bg-blue-900/30'));
+        btn.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50', 'dark:bg-blue-900/30');
+        studentState.reflectionEmotion = btn.dataset.emotion;
+      });
+    });
+
+    document.getElementById('saveReflectionBtn').addEventListener('click', async () => {
+      studentState.reflectionComment = document.getElementById('reflectionComment').value.trim();
+      await saveStudentToDB(studentState);
+      showToast('Відгук збережено та надіслано вчителю! 💬');
+    });
+
+    /* ------------------------------------------------------------------------
+       13. КАБІНЕТ ВЧИТЕЛЯ (PIN, REAL-TIME FIRESTORE, ФІЛЬТРИ, CSV)
+       ------------------------------------------------------------------------ */
+    const pinModal = document.getElementById('pinModal');
+    const pinInput = document.getElementById('pinInput');
+    const pinError = document.getElementById('pinError');
+    const teacherDashboard = document.getElementById('teacherDashboard');
+
+    document.getElementById('openTeacherBtn').addEventListener('click', () => {
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      pinModal.classList.add('flex');
+      pinInput.focus();
+    });
+
+    document.getElementById('cancelPinBtn').addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+      pinModal.classList.remove('flex');
+    });
+
+    function openTeacherView() {
+      pinModal.classList.add('hidden');
+      pinModal.classList.remove('flex');
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('lessonWorkspace').classList.add('hidden');
+      teacherDashboard.classList.remove('hidden');
+      subscribeTeacherData();
+    }
+
+    document.getElementById('confirmPinBtn').addEventListener('click', () => {
+      if (pinInput.value.trim() === '1234') {
+        openTeacherView();
+      } else {
+        pinError.classList.remove('hidden');
+      }
+    });
+
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('confirmPinBtn').click();
+    });
+
+    document.getElementById('closeTeacherBtn').addEventListener('click', () => {
+      teacherDashboard.classList.add('hidden');
+      if (studentState.id) {
+        document.getElementById('lessonWorkspace').classList.remove('hidden');
+      } else {
+        document.getElementById('loginScreen').classList.remove('hidden');
+      }
+    });
+
+    function subscribeTeacherData() {
+      if (unsubscribeTeacher) unsubscribeTeacher();
+      if (useFirebase && db && currentUser) {
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'lesson_results');
+        unsubscribeTeacher = onSnapshot(colRef, (snapshot) => {
+          allTeacherRecords = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          allTeacherRecords.sort((a, b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
+          updateClassFilterOptions();
+          renderTeacherTable();
+        }, (error) => {
+          console.error("onSnapshot error:", error);
+          allTeacherRecords = getLocalRecords();
+          updateClassFilterOptions();
+          renderTeacherTable();
+        });
+      } else {
+        allTeacherRecords = getLocalRecords();
+        updateClassFilterOptions();
+        renderTeacherTable();
+      }
+    }
+
+    function updateClassFilterOptions() {
+      const sel = document.getElementById('teacherClassFilter');
+      const currentVal = sel.value;
+      const classes = [...new Set(allTeacherRecords.map(r => r.studentClass).filter(Boolean))].sort();
+      sel.innerHTML = '<option value="all">Усі класи</option>' + classes.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (classes.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function renderTeacherTable() {
+      const queryText = document.getElementById('teacherSearchInput').value.trim().toLowerCase();
+      const clsFilter = document.getElementById('teacherClassFilter').value;
+
+      const filtered = allTeacherRecords.filter(r => {
+        const matchName = (r.studentName || '').toLowerCase().includes(queryText);
+        const matchCls = clsFilter === 'all' || r.studentClass === clsFilter;
+        return matchName && matchCls;
+      });
+
+      // Аналітика
+      const completed = filtered.filter(r => r.status === 'completed');
+      const grades = completed.map(r => r.totalGrade || 0);
+      const avg = grades.length ? (grades.reduce((a, b) => a + b, 0) / grades.length).toFixed(1) : '0.0';
+      const max = grades.length ? Math.max(...grades) : 0;
+
+      document.getElementById('statTotal').textContent = filtered.length;
+      document.getElementById('statCompleted').textContent = completed.length;
+      document.getElementById('statAvg').textContent = avg;
+      document.getElementById('statMax').textContent = max;
+
+      const tbody = document.getElementById('teacherTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">Поки що немає записів учнів.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const scores = r.scores || {};
+        const prac = calcPracticeTotal(scores);
+        const isDone = r.status === 'completed';
+        const lvl = getLevelInfo(r.totalGrade || 0);
+        const timeStr = r.completedAt
+          ? new Date(r.completedAt).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })
+          : '—';
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3.5 px-4 font-semibold">${r.studentName || '—'}</td>
+            <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-bold">${r.studentClass || '—'}</span></td>
+            <td class="py-3.5 px-4">
+              ${isDone
+                ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Завершено</span>'
+                : `<span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">Крок ${r.currentStep || 1}/6</span>`
+              }
+            </td>
+            <td class="py-3.5 px-4 font-medium">${prac} / 7</td>
+            <td class="py-3.5 px-4 font-medium">${isDone ? `${scores.testCorrect || 0} / 10` : '—'}</td>
+            <td class="py-3.5 px-4">
+              ${isDone
+                ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${lvl.cls}">${r.totalGrade} (${lvl.label})</span>`
+                : '<span class="text-slate-400 text-xs">В процесі</span>'
+              }
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${timeStr}</td>
+            <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
+              <button data-det="${r.id}" class="btn-details px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold hover:bg-blue-100">Деталі</button>
+              <button data-del="${r.id}" data-name="${r.studentName || ''}" class="btn-delete px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('teacherSearchInput').addEventListener('input', renderTeacherTable);
+    document.getElementById('teacherClassFilter').addEventListener('change', renderTeacherTable);
+
+    // Деталі та видалення в таблиці
+    const detailsModal = document.getElementById('detailsModal');
+    const deleteModal = document.getElementById('deleteModal');
+
+    document.getElementById('teacherTableBody').addEventListener('click', (e) => {
+      const detBtn = e.target.closest('.btn-details');
+      if (detBtn) {
+        const rec = allTeacherRecords.find(r => r.id === detBtn.dataset.det);
+        if (!rec) return;
+        const sc = rec.scores || {};
+        document.getElementById('detModalTitle').textContent = `${rec.studentName} (${rec.studentClass})`;
+        document.getElementById('detModalBody').innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-slate-500 uppercase mb-1">Записана мета (Крок 1):</div>
+            <p class="font-medium">${rec.step1Goal || 'Не заповнено'}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Крок 1 (Тема): <strong>${sc.step1 || 0}/1</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Практика 1: <strong>${sc.step2 || 0}/2</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Практика 2: <strong>${sc.step3 || 0}/2</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Практика 3: <strong>${sc.step4 || 0}/2</strong></div>
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 col-span-2">Підсумковий тест: <strong>${sc.testCorrect || 0}/10 (${sc.testPoints || 0} балів)</strong> • Оцінка: <strong>${rec.totalGrade || 0}/12</strong></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50">
+            <div class="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase mb-1">Рефлексія учня:</div>
+            <p>Настрій: <strong>${rec.reflectionEmotion || 'Не обрано'}</strong></p>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">${rec.reflectionComment || 'Коментар відсутній'}</p>
+          </div>
+        `;
+        detailsModal.classList.remove('hidden');
+        detailsModal.classList.add('flex');
+      }
+
+      const delBtn = e.target.closest('.btn-delete');
+      if (delBtn) {
+        pendingDeleteId = delBtn.dataset.del;
+        document.getElementById('deleteModalText').textContent = `Видалити запис учня «${delBtn.dataset.name}» із журналу?`;
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      }
+    });
+
+    document.getElementById('closeDetailsBtn').addEventListener('click', () => {
+      detailsModal.classList.add('hidden');
+      detailsModal.classList.remove('flex');
+    });
+
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+      pendingDeleteId = null;
+    });
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (pendingDeleteId) {
+        await deleteStudentFromDB(pendingDeleteId);
+        if (!useFirebase) {
+          allTeacherRecords = getLocalRecords();
+          renderTeacherTable();
+        }
+        showToast('Запис видалено');
+      }
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+      pendingDeleteId = null;
+    });
+
+    // Експорт у CSV (UTF-8 з BOM для Excel)
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (!allTeacherRecords.length) { showToast('Немає даних для експорту'); return; }
+      const headers = ['Прізвище та ім’я', 'Клас', 'Статус', 'Практика (з 7)', 'Тест (з 10)', 'Оцінка (1-12)', 'Емоція', 'Коментар'];
+      const rows = allTeacherRecords.map(r => {
+        const sc = r.scores || {};
+        return [
+          `"${(r.studentName || '').replace(/"/g, '""')}"`,
+          `"${r.studentClass || ''}"`,
+          r.status === 'completed' ? 'Завершено' : 'В процесі',
+          calcPracticeTotal(sc),
+          sc.testCorrect || 0,
+          r.totalGrade || 0,
+          `"${r.reflectionEmotion || ''}"`,
+          `"${(r.reflectionComment || '').replace(/"/g, '""')}"`
+        ].join(';');
+      });
+      const csvContent = '\uFEFF' + headers.join(';') + '\n' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `zhurnal_10_klas_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Файл CSV завантажено!');
+    });
+
+    // Старт Firebase
+    initFirebase();
+  </script>
+</body>
+</html>
